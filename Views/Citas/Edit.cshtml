@@ -1,0 +1,71 @@
+﻿@model Medicore.Models.Cita
+
+@{
+    ViewData["Title"] = "Editar cita";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1 class="mb-3">
+    <i data-lucide="edit"></i>
+    Editar cita
+</h1>
+
+<hr />
+
+<form asp-action="Edit" class="col-md-6">
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+    <input type="hidden" asp-for="CitaId" />
+
+    <div class="mb-3">
+        <label asp-for="PacienteId" class="form-label">Paciente</label>
+        <select asp-for="PacienteId" class="form-control" asp-items="ViewBag.PacienteId"></select>
+        <span asp-validation-for="PacienteId" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="DoctorId" class="form-label">Doctor</label>
+        <select asp-for="DoctorId" class="form-control" asp-items="ViewBag.DoctorId"></select>
+        <span asp-validation-for="DoctorId" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="FechaCita" class="form-label">Fecha</label>
+        <input asp-for="FechaCita" class="form-control" />
+        <span asp-validation-for="FechaCita" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="HoraCita" class="form-label">Hora</label>
+        <input asp-for="HoraCita" class="form-control" />
+        <span asp-validation-for="HoraCita" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Estado" class="form-label">Estado</label>
+        <select asp-for="Estado" class="form-control"></select>
+        <span asp-validation-for="Estado" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Motivo" class="form-label">Motivo</label>
+        <input asp-for="Motivo" class="form-control" />
+        <span asp-validation-for="Motivo" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+        <i data-lucide="save"></i>
+        Guardar cambios
+    </button>
+
+    <a asp-action="Index" class="btn btn-secondary ms-2">
+        <i data-lucide="arrow-left"></i>
+        Volver
+    </a>
+</form>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

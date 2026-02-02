@@ -1,0 +1,38 @@
+﻿@using Microsoft.AspNetCore.Identity
+@inject SignInManager<IdentityUser> SignInManager
+@inject UserManager<IdentityUser> UserManager
+
+@if (SignInManager.IsSignedIn(User))
+{
+    <div class="flex items-center justify-between">
+        <div class="flex items-center space-x-3 flex-1">
+            <div class="h-10 w-10 rounded-full flex items-center justify-center text-white text-sm font-semibold" style="background-color: var(--color-primary);">
+                @User.Identity?.Name?.Substring(0, 2).ToUpper()
+            </div>
+            <div class="flex-1 min-w-0">
+                <p class="text-sm font-medium text-white truncate">
+                    @User.Identity?.Name
+                </p>
+                <p class="text-xs text-gray-400">
+                    @(User.IsInRole("Admin") ? "Administrador" : User.IsInRole("Doctor") ? "Doctor" : "Usuario")
+                </p>
+            </div>
+        </div>
+        <form class="form-inline" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })" method="post">
+            <button type="submit" class="p-2 text-gray-400 hover:text-white transition-colors" title="Cerrar sesión">
+                <i data-lucide="log-out" class="h-5 w-5"></i>
+            </button>
+        </form>
+    </div>
+}
+else
+{
+    <div class="space-y-2">
+        <a asp-area="Identity" asp-page="/Account/Register" class="block w-full rounded-md px-3 py-2 text-center text-sm font-semibold text-white transition-colors" style="background-color: var(--color-primary);">
+            Registrarse
+        </a>
+        <a asp-area="Identity" asp-page="/Account/Login" class="block w-full rounded-md px-3 py-2 text-center text-sm font-semibold text-gray-300 hover:bg-white/10 transition-colors">
+            Iniciar Sesión
+        </a>
+    </div>
+}

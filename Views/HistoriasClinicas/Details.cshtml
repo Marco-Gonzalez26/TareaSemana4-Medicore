@@ -1,0 +1,61 @@
+﻿@model Medicore.Models.HistoriaClinica
+
+@{
+    ViewData["Title"] = "Detalle de historia clínica";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="max-w-3xl mx-auto">
+    <h1 class="flex items-center gap-2 mb-6 text-2xl font-semibold text-[var(--color-secondary)]">
+        <i data-lucide="file-text" class="w-6 h-6 text-[var(--color-primary)]"></i>
+        Historia clínica
+    </h1>
+
+    <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-6 space-y-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+            <div>
+                <span class="font-medium">Fecha de registro</span>
+                <div>@Model.FechaRegistro.ToShortDateString()</div>
+            </div>
+
+            <div>
+                <span class="font-medium">Tipo de sangre</span>
+                <div>@Model.TipoSangre</div>
+            </div>
+
+            <div>
+                <span class="font-medium">Paciente</span>
+                <div>@Model.Paciente?.NombreCompleto</div>
+            </div>
+
+            <div>
+                <span class="font-medium">Alergias</span>
+                <div>@Model.Alergias</div>
+            </div>
+        </div>
+
+        <div>
+            <span class="font-medium text-sm">Motivo de la consulta</span>
+            <div class="mt-1 text-sm">@Model.MotivoConsulta</div>
+        </div>
+
+        <div>
+            <span class="font-medium text-sm">Diagnóstico</span>
+            <div class="mt-1 text-sm">@Model.Diagnostico</div>
+        </div>
+    </div>
+
+    <div class="flex items-center justify-between mt-6">
+        <a asp-action="Index"
+           class="text-sm text-[var(--color-secondary)] hover:underline">
+            Volver
+        </a>
+
+        <a asp-action="Edit"
+           asp-route-id="@Model.HistoriaClinicaId"
+           class="inline-flex items-center gap-2 rounded-lg bg-[var(--color-primary)] px-5 py-2.5 text-white hover:bg-[var(--color-primary-dark)]">
+            <i data-lucide="edit" class="w-4 h-4"></i>
+            Editar
+        </a>
+    </div>
+</div>

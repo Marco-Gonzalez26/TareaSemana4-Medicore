@@ -1,0 +1,66 @@
+﻿@model Medicore.Models.HistoriaClinica
+
+@{
+    ViewData["Title"] = "Eliminar historia clínica";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="max-w-3xl mx-auto">
+    <h1 class="flex items-center gap-2 mb-4 text-2xl font-semibold text-[var(--color-secondary)]">
+        <i data-lucide="alert-triangle" class="w-6 h-6 text-[var(--color-error)]"></i>
+        Eliminar historia clínica
+    </h1>
+
+    <p class="mb-6 text-sm text-[var(--color-secondary)]">
+        ¿Estás seguro de que deseas eliminar esta historia clínica? Esta acción no se puede deshacer.
+    </p>
+
+    <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-6 space-y-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+            <div>
+                <span class="font-medium">Fecha de registro</span>
+                <div>@Model.FechaRegistro.ToShortDateString()</div>
+            </div>
+
+            <div>
+                <span class="font-medium">Tipo de sangre</span>
+                <div>@Model.TipoSangre</div>
+            </div>
+
+            <div>
+                <span class="font-medium">Paciente</span>
+                <div>@Model.Paciente.Apellido</div>
+            </div>
+
+            <div>
+                <span class="font-medium">Alergias</span>
+                <div>@Model.Alergias</div>
+            </div>
+        </div>
+
+        <div>
+            <span class="font-medium text-sm">Motivo de la consulta</span>
+            <div class="mt-1 text-sm">@Model.MotivoConsulta</div>
+        </div>
+
+        <div>
+            <span class="font-medium text-sm">Diagnóstico</span>
+            <div class="mt-1 text-sm">@Model.Diagnostico</div>
+        </div>
+    </div>
+
+    <form asp-action="Delete" class="flex items-center justify-between mt-6">
+        <input type="hidden" asp-for="HistoriaClinicaId" />
+
+        <a asp-action="Index"
+           class="text-sm text-[var(--color-secondary)] hover:underline">
+            Volver
+        </a>
+
+        <button type="submit"
+                class="inline-flex items-center gap-2 rounded-lg bg-[var(--color-error)] px-5 py-2.5 text-white hover:opacity-90">
+            <i data-lucide="trash-2" class="w-4 h-4"></i>
+            Eliminar
+        </button>
+    </form>
+</div>

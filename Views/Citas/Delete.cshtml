@@ -1,0 +1,49 @@
+﻿@model Medicore.Models.Cita
+
+@{
+    ViewData["Title"] = "Eliminar cita";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1 class="text-danger mb-3">
+    <i data-lucide="trash-2"></i>
+    Eliminar cita
+</h1>
+
+<h5>¿Estás seguro de que deseas eliminar esta cita?</h5>
+
+<hr />
+
+<dl class="row">
+    <dt class="col-sm-3">Fecha</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(m => m.FechaCita)</dd>
+
+    <dt class="col-sm-3">Hora</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(m => m.HoraCita)</dd>
+
+    <dt class="col-sm-3">Estado</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(m => m.Estado)</dd>
+
+    <dt class="col-sm-3">Motivo</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(m => m.Motivo)</dd>
+
+    <dt class="col-sm-3">Paciente</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(m => m.Paciente.Apellido)</dd>
+
+    <dt class="col-sm-3">Doctor</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(m => m.Doctor.Apellido)</dd>
+</dl>
+
+<form asp-action="Delete">
+    <input type="hidden" asp-for="CitaId" />
+
+    <button type="submit" class="btn btn-danger">
+        <i data-lucide="trash"></i>
+        Eliminar
+    </button>
+
+    <a asp-action="Index" class="btn btn-secondary ms-2">
+        <i data-lucide="arrow-left"></i>
+        Cancelar
+    </a>
+</form>

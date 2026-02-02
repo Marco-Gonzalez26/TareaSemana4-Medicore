@@ -1,0 +1,94 @@
+﻿@model IEnumerable<Medicore.Models.Doctor>
+
+@{
+    ViewData["Title"] = "Doctores";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="max-w-6xl mx-auto">
+
+    <div class="flex items-center justify-between mb-6">
+        <h1 class="flex items-center gap-2 text-2xl font-semibold text-[var(--color-secondary)]">
+            <i data-lucide="users" class="w-6 h-6 text-[var(--color-primary)]"></i>
+            Doctores
+        </h1>
+
+        <a asp-action="Create"
+           class="inline-flex items-center gap-2 rounded-lg bg-[var(--color-primary)] px-4 py-2 text-sm text-white hover:bg-[var(--color-primary-dark)]">
+            <i data-lucide="user-plus" class="w-4 h-4"></i>
+            Nuevo doctor
+        </a>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="flex flex-col items-center justify-center rounded-xl border border-dashed border-[var(--color-border)] bg-[var(--color-surface)] p-12 text-center">
+            <i data-lucide="user-x" class="w-12 h-12 text-[var(--color-border)] mb-4"></i>
+
+            <h2 class="text-lg font-medium text-[var(--color-secondary)]">
+                No hay doctores registrados
+            </h2>
+
+            <p class="mt-2 text-sm text-gray-500">
+                Aún no se ha registrado ningún doctor en el sistema.
+            </p>
+
+            <a asp-action="Create"
+               class="mt-6 inline-flex items-center gap-2 rounded-lg bg-[var(--color-primary)] px-5 py-2.5 text-white hover:bg-[var(--color-primary-dark)]">
+                <i data-lucide="user-plus" class="w-4 h-4"></i>
+                Registrar primer doctor
+            </a>
+        </div>
+    }
+    else
+    {
+        <div class="overflow-hidden rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)]">
+            <table class="min-w-full divide-y divide-[var(--color-border)] text-sm">
+                <thead class="bg-gray-50">
+                    <tr class="text-left text-gray-600">
+                        <th class="px-4 py-3">Nombre</th>
+                        <th class="px-4 py-3">Apellido</th>
+                        <th class="px-4 py-3">Especialidad</th>
+                        <th class="px-4 py-3">Teléfono</th>
+                        <th class="px-4 py-3">Email</th>
+                        <th class="px-4 py-3">Usuario</th>
+                        <th class="px-4 py-3 text-right">Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody class="divide-y divide-[var(--color-border)]">
+                    @foreach (var item in Model)
+                    {
+                        <tr class="hover:bg-gray-50">
+                            <td class="px-4 py-3">@item.Nombre</td>
+                            <td class="px-4 py-3">@item.Apellido</td>
+                            <td class="px-4 py-3">@item.Especialidad</td>
+                            <td class="px-4 py-3">@item.Telefono</td>
+                            <td class="px-4 py-3">@item.Email</td>
+                            <td class="px-4 py-3">@item.User?.UserName</td>
+
+                            <td class="px-4 py-3 text-right">
+                                <div class="inline-flex gap-2">
+                                    <a asp-action="Details" asp-route-id="@item.DoctorId"
+                                       class="text-blue-600 hover:underline flex items-center gap-1">
+                                        <i data-lucide="eye" class="w-4 h-4"></i>
+                                    </a>
+
+                                    <a asp-action="Edit" asp-route-id="@item.DoctorId"
+                                       class="text-yellow-600 hover:underline flex items-center gap-1">
+                                        <i data-lucide="pencil" class="w-4 h-4"></i>
+                                    </a>
+
+                                    <a asp-action="Delete" asp-route-id="@item.DoctorId"
+                                       class="text-red-600 hover:underline flex items-center gap-1">
+                                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

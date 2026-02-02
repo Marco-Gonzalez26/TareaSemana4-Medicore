@@ -1,0 +1,70 @@
+﻿@model Medicore.Models.Paciente
+
+@{
+    ViewData["Title"] = "Detalle del paciente";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="max-w-4xl mx-auto">
+
+    <div class="flex items-center justify-between mb-6">
+        <h1 class="flex items-center gap-2 text-2xl font-semibold text-[var(--color-secondary)]">
+            <i data-lucide="user" class="w-6 h-6 text-[var(--color-primary)]"></i>
+            Detalle del paciente
+        </h1>
+
+        <a asp-action="Edit" asp-route-id="@Model.PacienteId"
+           class="inline-flex items-center gap-2 rounded-lg bg-[var(--color-primary)] px-4 py-2 text-sm text-white hover:bg-[var(--color-primary-dark)]">
+            <i data-lucide="pencil" class="w-4 h-4"></i>
+            Editar
+        </a>
+    </div>
+
+    <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-6">
+        <dl class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-4 text-sm">
+
+            <div>
+                <dt class="text-gray-500">Nombre</dt>
+                <dd class="font-medium text-[var(--color-secondary)]">@Model.Nombre</dd>
+            </div>
+
+            <div>
+                <dt class="text-gray-500">Apellido</dt>
+                <dd class="font-medium text-[var(--color-secondary)]">@Model.Apellido</dd>
+            </div>
+
+            <div>
+                <dt class="text-gray-500">Teléfono</dt>
+                <dd class="font-medium text-[var(--color-secondary)]">@Model.Telefono</dd>
+            </div>
+
+            <div>
+                <dt class="text-gray-500">Correo electrónico</dt>
+                <dd class="font-medium text-[var(--color-secondary)]">@Model.Email</dd>
+            </div>
+
+            <div>
+                <dt class="text-gray-500">Fecha de nacimiento</dt>
+                <dd class="font-medium text-[var(--color-secondary)]">
+                    @Model.FechaNacimiento.ToShortDateString()
+                </dd>
+            </div>
+
+            <div>
+                <dt class="text-gray-500">Doctor asignado</dt>
+                <dd class="font-medium text-[var(--color-secondary)]">
+                    @Model.Doctor?.NombreCompleto
+                </dd>
+            </div>
+
+        </dl>
+    </div>
+
+    <div class="mt-6">
+        <a asp-action="Index"
+           class="inline-flex items-center gap-2 text-sm text-[var(--color-secondary)] hover:underline">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+            Volver a la lista
+        </a>
+    </div>
+</div>

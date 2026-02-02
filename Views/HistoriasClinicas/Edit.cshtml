@@ -1,0 +1,82 @@
+﻿@model Medicore.Models.HistoriaClinica
+
+@{
+    ViewData["Title"] = "Editar historia clínica";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="max-w-3xl mx-auto">
+    <h1 class="flex items-center gap-2 mb-6 text-2xl font-semibold text-[var(--color-secondary)]">
+        <i data-lucide="clipboard-edit" class="w-6 h-6 text-[var(--color-primary)]"></i>
+        Editar historia clínica
+    </h1>
+
+    <form asp-action="Edit"
+          class="space-y-6 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-6">
+
+        <input type="hidden" asp-for="HistoriaClinicaId" />
+
+        <div asp-validation-summary="ModelOnly" class="text-sm text-[var(--color-error)]"></div>
+
+        <div>
+            <label asp-for="PacienteId" class="block mb-1 text-sm font-medium">
+                Paciente
+            </label>
+            <select asp-for="PacienteId"
+                    asp-items="ViewBag.PacienteId"
+                    class="w-full rounded-lg border border-[var(--color-border)] px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]">
+            </select>
+            <span asp-validation-for="PacienteId" class="text-sm text-[var(--color-error)]"></span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+                <label asp-for="FechaRegistro" class="block mb-1 text-sm font-medium"></label>
+                <input asp-for="FechaRegistro"
+                       class="w-full rounded-lg border border-[var(--color-border)] px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]" />
+                <span asp-validation-for="FechaRegistro" class="text-sm text-[var(--color-error)]"></span>
+            </div>
+
+            <div>
+                <label asp-for="TipoSangre" class="block mb-1 text-sm font-medium"></label>
+                <input asp-for="TipoSangre"
+                       class="w-full rounded-lg border border-[var(--color-border)] px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]" />
+                <span asp-validation-for="TipoSangre" class="text-sm text-[var(--color-error)]"></span>
+            </div>
+        </div>
+
+        <div>
+            <label asp-for="Alergias" class="block mb-1 text-sm font-medium"></label>
+            <input asp-for="Alergias"
+                   class="w-full rounded-lg border border-[var(--color-border)] px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]" />
+            <span asp-validation-for="Alergias" class="text-sm text-[var(--color-error)]"></span>
+        </div>
+
+        <div>
+            <label asp-for="MotivoConsulta" class="block mb-1 text-sm font-medium"></label>
+            <input asp-for="MotivoConsulta"
+                   class="w-full rounded-lg border border-[var(--color-border)] px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]" />
+            <span asp-validation-for="MotivoConsulta" class="text-sm text-[var(--color-error)]"></span>
+        </div>
+
+        <div>
+            <label asp-for="Diagnostico" class="block mb-1 text-sm font-medium"></label>
+            <input asp-for="Diagnostico"
+                   class="w-full rounded-lg border border-[var(--color-border)] px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]" />
+            <span asp-validation-for="Diagnostico" class="text-sm text-[var(--color-error)]"></span>
+        </div>
+
+        <div class="flex items-center justify-between pt-4">
+            <a asp-action="Index"
+               class="text-sm text-[var(--color-secondary)] hover:underline">
+                Volver
+            </a>
+
+            <button type="submit"
+                    class="inline-flex items-center gap-2 rounded-lg bg-[var(--color-primary)] px-5 py-2.5 text-white hover:bg-[var(--color-primary-dark)]">
+                <i data-lucide="save" class="w-4 h-4"></i>
+                Guardar cambios
+            </button>
+        </div>
+    </form>
+</div>

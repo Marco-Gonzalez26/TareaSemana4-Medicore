@@ -1,0 +1,66 @@
+﻿@{
+    ViewData["Title"] = "Inicio";
+}
+
+<div class="min-h-screen bg-[var(--color-bg-main)] px-6 py-10">
+    <div class="max-w-5xl mx-auto">
+        <div class="mb-8">
+            <h1 class="text-2xl font-semibold text-[var(--color-secondary)] font-[var(--font-heading)]">
+                Sistema de Gestión Médica
+            </h1>
+            <p class="text-gray-600 mt-1">
+                Administra citas médicas, pacientes e historias clínicas de forma sencilla.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-[var(--color-surface)] border border-[var(--color-border)] rounded-xl p-6 shadow-sm">
+                <div class="flex items-center gap-3 mb-3 text-[var(--color-primary)]">
+                    <i data-lucide="calendar"></i>
+                    <h2 class="font-medium text-lg text-[var(--color-secondary)]">
+                        Citas médicas
+                    </h2>
+                </div>
+                <p class="text-sm text-gray-600 mb-4">
+                    Programa, consulta y gestiona las citas de los pacientes.
+                </p>
+                <a href="#"
+                   class="text-sm font-medium text-[var(--color-primary)] hover:underline">
+                    Ver citas
+                </a>
+            </div>
+
+            <div class="bg-[var(--color-surface)] border border-[var(--color-border)] rounded-xl p-6 shadow-sm">
+                <div class="flex items-center gap-3 mb-3 text-[var(--color-primary)]">
+                    <i data-lucide="users"></i>
+                    <h2 class="font-medium text-lg text-[var(--color-secondary)]">
+                        Pacientes
+                    </h2>
+                </div>
+                <p class="text-sm text-gray-600 mb-4">
+                    Administra la información de los pacientes registrados.
+                </p>
+                <a href="#"
+                   class="text-sm font-medium text-[var(--color-primary)] hover:underline">
+                    Ver pacientes
+                </a>
+            </div>
+
+            <div class="bg-[var(--color-surface)] border border-[var(--color-border)] rounded-xl p-6 shadow-sm">
+                <div class="flex items-center gap-3 mb-3 text-[var(--color-primary)]">
+                    <i data-lucide="file-text"></i>
+                    <h2 class="font-medium text-lg text-[var(--color-secondary)]">
+                        Historias clínicas
+                    </h2>
+                </div>
+                <p class="text-sm text-gray-600 mb-4">
+                    Consulta y registra las historias clínicas de los pacientes.
+                </p>
+                <a href="#"
+                   class="text-sm font-medium text-[var(--color-primary)] hover:underline">
+                    Ver historias
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

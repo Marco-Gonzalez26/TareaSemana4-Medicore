@@ -1,0 +1,17 @@
+﻿@import "tailwindcss";
+
+
+@theme {
+    --font-sans: Inter, sans-serif;
+    --font-heading: "IBM Plex Sans", sans-serif;
+    --color-primary: #1F7A6D;
+    --color-primary-dark: #155E54;
+    --color-secondary: #243A5E;
+    --color-accent: #F4B740;
+    --color-success: #2E8B57;
+    --color-warning: #E6A23C;
+    --color-error: #C0392B;
+    --color-bg-main: #F7F9FB;
+    --color-surface: #FFFFFF;
+    --color-border: #D8DEE9;
+}

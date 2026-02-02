@@ -1,0 +1,57 @@
+﻿@model Medicore.Models.Doctor
+
+@{
+    ViewData["Title"] = "Eliminar doctor";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="max-w-2xl mx-auto">
+    <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-6">
+        <h1 class="flex items-center gap-2 mb-4 text-2xl font-semibold text-[var(--color-error)]">
+            <i data-lucide="alert-triangle" class="w-6 h-6"></i>
+            Eliminar doctor
+        </h1>
+
+        <p class="mb-6 text-sm text-gray-600">
+            Esta acción es permanente y no se puede deshacer.
+        </p>
+
+        <div class="space-y-3 mb-6 text-sm">
+            <div class="flex justify-between border-b pb-2">
+                <span class="font-medium">Nombre</span>
+                <span>@Model.Nombre</span>
+            </div>
+            <div class="flex justify-between border-b pb-2">
+                <span class="font-medium">Apellido</span>
+                <span>@Model.Apellido</span>
+            </div>
+            <div class="flex justify-between border-b pb-2">
+                <span class="font-medium">Especialidad</span>
+                <span>@Model.Especialidad</span>
+            </div>
+            <div class="flex justify-between border-b pb-2">
+                <span class="font-medium">Teléfono</span>
+                <span>@Model.Telefono</span>
+            </div>
+            <div class="flex justify-between border-b pb-2">
+                <span class="font-medium">Email</span>
+                <span>@Model.Email</span>
+            </div>
+        </div>
+
+        <form asp-action="Delete" class="flex items-center justify-between">
+            <input type="hidden" asp-for="DoctorId" />
+
+            <a asp-action="Index"
+               class="text-sm text-[var(--color-secondary)] hover:underline">
+                Cancelar
+            </a>
+
+            <button type="submit"
+                    class="inline-flex items-center gap-2 rounded-lg bg-[var(--color-error)] px-5 py-2.5 text-white hover:opacity-90">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                Eliminar
+            </button>
+        </form>
+    </div>
+</div>

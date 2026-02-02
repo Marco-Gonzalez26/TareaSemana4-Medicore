@@ -1,0 +1,72 @@
+﻿@page
+@model LogoutModel
+
+@{
+    ViewData["Title"] = "Cerrar sesión";
+}
+
+<div class="min-h-screen flex items-center justify-center bg-[var(--color-bg-main)] px-4">
+    <div class="w-full max-w-md bg-[var(--color-surface)] rounded-2xl shadow-lg border border-[var(--color-border)] p-8 text-center">
+        @if (User.Identity?.IsAuthenticated ?? false)
+        {
+            <div class="flex flex-col items-center gap-4">
+                <div class="flex h-12 w-12 items-center justify-center rounded-full bg-[var(--color-warning)] text-white">
+                    <i data-lucide="log-out"></i>
+                </div>
+
+                <h1 class="text-xl font-semibold text-[var(--color-secondary)] font-[var(--font-heading)]">
+                    ¿Deseas cerrar sesión?
+                </h1>
+
+                <p class="text-sm text-gray-600">
+                    Tu sesión actual se cerrará y deberás iniciar sesión nuevamente.
+                </p>
+
+                <form method="post"
+                      asp-area="Identity"
+                      asp-page="/Account/Logout"
+                      asp-route-returnUrl="@Url.Page("/", new { area = "" })"
+                      class="w-full space-y-3 mt-4">
+                    <button type="submit"
+                            class="w-full flex items-center justify-center gap-2 rounded-lg bg-[var(--color-error)] px-4 py-2 text-white font-medium hover:opacity-90 transition">
+                        <i data-lucide="log-out" class="h-4 w-4"></i>
+                        Cerrar sesión
+                    </button>
+
+                    <a asp-area=""
+                       asp-page="/Index"
+                       class="block w-full rounded-lg border border-[var(--color-border)] px-4 py-2 text-gray-700 hover:bg-gray-50 transition">
+                        Cancelar
+                    </a>
+                </form>
+            </div>
+        }
+        else
+        {
+            <div class="flex flex-col items-center gap-4">
+                <div class="flex h-12 w-12 items-center justify-center rounded-full bg-[var(--color-success)] text-white">
+                    <i data-lucide="check-circle"></i>
+                </div>
+
+                <h1 class="text-xl font-semibold text-[var(--color-secondary)] font-[var(--font-heading)]">
+                    Sesión cerrada
+                </h1>
+
+                <p class="text-sm text-gray-600">
+                    Has cerrado sesión correctamente.
+                </p>
+
+                <a asp-area="Identity"
+                   asp-page="/Account/Login"
+                   class="mt-4 inline-flex items-center gap-2 rounded-lg bg-[var(--color-primary)] px-4 py-2 text-white font-medium hover:bg-[var(--color-primary-dark)] transition">
+                    <i data-lucide="log-in" class="h-4 w-4"></i>
+                    Iniciar sesión
+                </a>
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+
+}
