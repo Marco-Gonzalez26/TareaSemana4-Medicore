@@ -2,7 +2,7 @@
 # Sistema de Gestión de Citas Médicas
 Tarea Semana 4
 
-## 📋 Modelos del Sistema
+##  Modelos del Sistema
 
 El sistema cuenta con 5 entidades principales:
 
@@ -24,7 +24,7 @@ El sistema cuenta con 5 entidades principales:
    - Relaciona paciente con doctor
    - Usa enum para estados (Programada, Confirmada, Completada, etc.)
 
-## 👤 Usuario Admin Automático
+##  Usuario Admin Automático
 
 Al ejecutar la aplicación por primera vez, se crea automáticamente un usuario administrador:
 
@@ -32,7 +32,7 @@ Al ejecutar la aplicación por primera vez, se crea automáticamente un usuario 
 - **Contraseña:** `Admin123!`
 - **Rol:** Admin
 
-## 🎨 Estilos con Tailwind CSS
+##  Estilos con Tailwind CSS
 
 Se utilizó Tailwind CSS con un tema personalizado.
 
@@ -43,7 +43,7 @@ Si los estilos no se ven correctamente, ejecutar:
 npx tailwindcss -i ./wwwroot/css/site.css -o ./wwwroot/css/output.css --watch
 ```
 
-## 🛠️ Tecnologías
+##  Tecnologías
 
 ![.NET](https://img.shields.io/badge/.NET-512BD4?style=flat&logo=dotnet)
 ![C#](https://img.shields.io/badge/C%23-239120?style=flat&logo=csharp)
