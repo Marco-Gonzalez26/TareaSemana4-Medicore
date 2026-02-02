@@ -74,6 +74,13 @@ namespace Medicore.Controllers
         // GET: HistoriasClinicas/Edit/5
         public async Task<IActionResult> Edit(int? id)
         {
+            var pacientes = await _context.Pacientes
+                .Select(p => new
+                {
+                    p.PacienteId,
+                    NombreCompleto = p.Nombre + " " + p.Apellido
+                })
+                .ToListAsync();
             if (id == null)
             {
                 return NotFound();
@@ -84,7 +91,7 @@ namespace Medicore.Controllers
             {
                 return NotFound();
             }
-            ViewData["PacienteId"] = new SelectList(_context.Pacientes, "PacienteId", "Apellido", historiaClinica.PacienteId);
+            ViewData["PacienteId"] = new SelectList(_context.Pacientes, "PacienteId", "NombreCompleto", historiaClinica.PacienteId);
             return View(historiaClinica);
         }
 

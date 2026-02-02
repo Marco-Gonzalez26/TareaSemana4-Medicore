@@ -39,7 +39,7 @@ namespace Medicore.Models
         public TimeSpan HoraCita { get; set; }
 
         [Required]
-        [StringLength(20)]
+        [EnumDataType(typeof(EstadoCita))]
         public EstadoCita Estado { get; set; } = EstadoCita.Programada;
 
         [StringLength(500)]

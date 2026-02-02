@@ -34,7 +34,6 @@ namespace Medicore.Migrations
                         .HasColumnType("int");
 
                     b.Property<int>("Estado")
-                        .HasMaxLength(20)
                         .HasColumnType("int");
 
                     b.Property<DateTime>("FechaCita")
